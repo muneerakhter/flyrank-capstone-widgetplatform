@@ -1,2 +1,3 @@
-# flyrank-capstone-widgetplatform
-Flyrank capstone widget platform
+# Flyrank Capstone Widget Platform
+
+A widget platform capstone project.
