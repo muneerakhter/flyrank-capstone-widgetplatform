@@ -1,0 +1,25 @@
+name: flyrank-capstone-widget-platform
+stack: python-fastapi-sqlite
+base_url: http://127.0.0.1:8000
+run: .venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+migrate: .venv\Scripts\python.exe -m alembic upgrade head
+seed: .venv\Scripts\python.exe -m app.seed
+test: .venv\Scripts\python.exe -m pytest -v
+second_origin_test_site: python -m http.server 5500 --directory test_site
+worker: .venv\Scripts\python.exe -m app.worker --once
+endpoints:
+  health: GET /health
+  register: POST /auth/register
+  login: POST /auth/login
+  widgets_list: GET /widgets
+  widgets_create: POST /widgets
+  widget_detail: GET /widgets/{id}
+  widget_update: PATCH /widgets/{id}
+  widget_delete: DELETE /widgets/{id}
+  widget_snippet: GET /widgets/{id}/snippet
+  widget_config: GET /widgets/{id}/config
+  widget_loader: GET /widget.js?id={id}
+  widget_bundle: GET /static/widget.v1.js
+  submissions_create: POST /submissions
+  dashboard_submissions: GET /dashboard/submissions
+  dashboard_stats: GET /dashboard/stats
